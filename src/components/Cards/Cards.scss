@@ -1,0 +1,169 @@
+/* FULL PAGE CENTER */
+.product-page {
+  width: 100%;
+  height: 100vh;
+  background: #f4f4f4;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* SLIDER */
+.slider-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  overflow: hidden;
+
+  min-height: 500px;   /* ✔ responsive */
+  height: auto;
+}
+
+/* EACH SLIDE PERFECT CENTER */
+.slide {
+  width: 100%;
+  height: 100%;  /* ✔ add this */
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  transition: transform 0.5s ease;
+}
+
+
+/* IMAGE FIX */
+.product-img {
+  width: 300px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* TITLE */
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* PRICE */
+.price {
+  font-size: 22px;
+  font-weight: 600;
+  color: red;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ADD TO CART BUTTON */
+.add-cart {
+  padding: 12px 30px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 18px;
+  cursor: pointer;
+
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* NAV BUTTONS */
+.nav-btn {
+  width: 50px;
+  height: 50px;
+  background: black;
+  color: white;
+  border-radius: 50%;
+  border: none;
+  font-size: 24px;
+
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+  z-index: 200;
+  transition: 0.3s;
+}
+
+.nav-btn:hover {
+  background: red;
+}
+
+.left {
+  left: 40px;
+}
+
+.right {
+  right: 40px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .left {
+    left: 15px;
+  }
+
+  .right {
+    right: 15px;
+  }
+
+  .product-img {
+    width: 220px;
+  }
+}
+.count-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 15px 0;
+
+  button {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  span {
+    font-size: 22px;
+    font-weight: 600;
+  }
+}
+
+.add-cart {
+  background: red;
+  color: #fff;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 30px;
+  font-size: 18px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}

@@ -1,0 +1,117 @@
+.cart-page {
+  font-family: "Inter", sans-serif;
+}
+
+.cart-item-row {
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+  gap: 20px;
+}
+
+.cart-img-box img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border: 1px solid #f0f0f0;
+  background: white;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.cart-details-box {
+  flex: 1;
+}
+
+.price-text {
+  color: #666;
+  margin-top: 6px;
+}
+
+.cart-qty-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.cart-qty-box button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.cart-line-total {
+  font-weight: 700;
+  width: 80px;
+  text-align: right;
+}
+
+.cart-delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: #888;
+}
+
+.promo-label {
+  font-size: 15px;
+}
+
+.promo-input {
+  padding: 10px;
+  width: 240px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.apply-btn {
+  background: #9ba0a5;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  color: white;
+}
+
+.summary-card {
+  background: transparent;
+  padding-left: 20px;
+  position: sticky;
+  top: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+
+.summary-row.total {
+  font-size: 20px;
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-radius: 30px;
+  background: red;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.secure-checkout {
+  text-align: center;
+  margin-top: 10px;
+  color: #333;
+  font-size: 14px;
+}

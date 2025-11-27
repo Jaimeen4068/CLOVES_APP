@@ -1,0 +1,152 @@
+/* ================================
+   LOGIN POPUP OVERLAY
+================================ */
+
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 99999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================================
+   LOGIN CONTAINER (POPUP BOX)
+================================ */
+
+.login-container {
+  width: 420px;
+  background: #fff;
+  padding: 40px 35px;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  animation: popupFade 0.25s ease-out;
+}
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-container h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 25px;
+}
+
+/* ================================
+   CLOSE BUTTON
+================================ */
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #555;
+
+  &:hover {
+    color: #e10000;
+  }
+}
+
+/* ================================
+   INPUT FIELDS
+================================ */
+
+.input-box {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+
+  border-radius: 10px;
+  border: 1px solid #ccc;
+
+  font-size: 16px;
+  outline: none;
+
+  transition: border 0.2s;
+
+  &:focus {
+    border-color: #e10000;
+  }
+}
+
+/* ================================
+   SUBMIT BUTTON
+================================ */
+
+.submit-btn {
+  width: 100%;
+  padding: 14px 0;
+
+  background-color: #e10000;
+  border: none;
+  border-radius: 35px;
+
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+
+  cursor: pointer;
+  transition: 0.25s ease-in-out;
+
+  &:hover {
+    background-color: #b00000;
+  }
+}
+
+/* ================================
+   SWITCH BETWEEN LOGIN / SIGNUP
+================================ */
+
+.switch-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 15px;
+
+  span {
+    font-weight: 600;
+    color: #e10000;
+    margin-left: 5px;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 500px) {
+  .login-container {
+    width: 90%;
+    padding: 30px;
+  }
+
+  .login-container h2 {
+    font-size: 24px;
+  }
+}

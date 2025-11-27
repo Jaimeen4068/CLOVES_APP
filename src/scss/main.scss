@@ -1,0 +1,126 @@
+// src/scss/main.scss
+
+// 1. YOUR CUSTOM VARIABLE OVERRIDES
+$primary: #e00000; // Clovers Red
+$body-bg: #f8f9fa;
+$dark-red: darken($primary, 10%); // For the top bar
+
+// 2. IMPORT BOOTSTRAP CORE DEFINITIONS (Critical Step - No tilde ~)
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// 3. IMPORT THE REST OF BOOTSTRAP
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/forms";
+
+// 4. YOUR CUSTOM CSS RULES
+.custom-heading {
+  color: $primary;
+  margin-top: 20px;
+}
+
+// Custom header specific styles
+.top-bar {
+  background-color: $dark-red;
+  color: white;
+  font-size: 0.9em;
+
+  a {
+    color: white;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .log-in-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.main-navbar {
+  background-color: $primary;
+  padding: 10px 0;
+
+  .brand-logo {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    &:hover {
+      color: white;
+    }
+  }
+
+  .search-bar {
+    input {
+      border: none;
+      border-radius: 0;
+      background-color: white;
+      padding: 0.5rem 1rem;
+    }
+    .input-group-text {
+      background-color: white;
+      border: none;
+      color: $primary;
+      border-radius: 0;
+    }
+  }
+
+  .icon-link {
+    color: white;
+    font-size: 1.5em;
+    margin-left: 15px;
+    text-decoration: none;
+    position: relative;
+
+    .badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      font-size: 0.6em;
+      padding: 0.3em 0.5em;
+      border-radius: 50%;
+      background-color: white;
+      color: $primary;
+      font-weight: bold;
+    }
+  }
+}
+
+.bottom-nav {
+  background-color: white;
+  border-bottom: 1px solid #eee;
+
+  .nav-link {
+    color: #333;
+    font-weight: 500;
+    padding: 1rem 1.5rem;
+
+    &.active,
+    &:hover {
+      color: $primary;
+      border-bottom: 2px solid $primary;
+    }
+  }
+}

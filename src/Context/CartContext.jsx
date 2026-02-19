@@ -4,20 +4,14 @@ export const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState(() => {
-    try {
-      const raw = localStorage.getItem("cart_v1");
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
+    const saved = localStorage.getItem("cart_v1");
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    try {
-      localStorage.setItem("cart_v1", JSON.stringify(cart));
-    } catch {}
+    localStorage.setItem("cart_v1", JSON.stringify(cart));
   }, [cart]);
 
   const addToCart = (product, qty = 1) => {
@@ -27,16 +21,17 @@ export const CartProvider = ({ children }) => {
         return prev.map((p) =>
           p.id === product.id ? { ...p, qty: p.qty + qty } : p
         );
-      } else {
-        return [...prev, { ...product, qty }];
       }
+      return [...prev, { ...product, qty }];
     });
     setIsOpen(true);
   };
 
   const increaseQty = (id) =>
     setCart((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, qty: p.qty + 1 } : p))
+      prev.map((p) =>
+        p.id === id ? { ...p, qty: p.qty + 1 } : p
+      )
     );
 
   const decreaseQty = (id) =>
@@ -46,7 +41,10 @@ export const CartProvider = ({ children }) => {
       )
     );
 
-  const removeItem = (id) => setCart((prev) => prev.filter((p) => p.id !== id));
+  const removeItem = (id) =>
+    setCart((prev) => prev.filter((p) => p.id !== id));
+
+  const clearCart = () => setCart([]);
 
   const totalItems = cart.reduce((s, i) => s + i.qty, 0);
   const totalPrice = cart.reduce((s, i) => s + i.qty * i.price, 0);
@@ -59,6 +57,7 @@ export const CartProvider = ({ children }) => {
         increaseQty,
         decreaseQty,
         removeItem,
+        clearCart,
         isOpen,
         setIsOpen,
         totalItems,

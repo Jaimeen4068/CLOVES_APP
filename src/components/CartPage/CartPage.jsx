@@ -4,96 +4,86 @@ import { CartContext } from "../../context/CartContext";
 import { useNavigate } from "react-router-dom";
 
 const CartPage = () => {
-  const { cart, increaseQty, decreaseQty, removeItem, totalPrice } =
-    useContext(CartContext);
-
   const navigate = useNavigate();
 
+  const {
+    cart,
+    increaseQty,
+    decreaseQty,
+    removeItem,
+    totalPrice,
+  } = useContext(CartContext);
+
   return (
-    <div className="cart-page container py-5">
-      <div className="row">
+    <div className="fk-cart-wrapper">
+      <div className="fk-cart-container">
 
-        {/* LEFT SIDE – CART ITEMS */}
-        <div className="col-md-8">
-          <h2 className="mb-3">My cart</h2>
-          <hr />
+        {/* LEFT SECTION */}
+        <div className="fk-cart-left">
+          <h2 className="cart-heading">My Cart ({cart.length})</h2>
 
-          {cart.length === 0 && <h4>Your cart is empty</h4>}
+          {cart.length === 0 && (
+            <div className="empty-box">
+              <h3>Your cart is empty</h3>
+            </div>
+          )}
 
           {cart.map((item) => (
-            <div className="cart-item-row d-flex align-items-center" key={item.id}>
-              
-              <div className="cart-img-box">
+            <div className="fk-cart-card" key={item.id}>
+              <div className="fk-image">
                 <img src={item.image} alt={item.title} />
               </div>
 
-              <div className="cart-details-box">
-                <h5>{item.title}</h5>
-                <p className="price-text">${item.price.toFixed(2)}</p>
+              <div className="fk-details">
+                <h4>{item.title}</h4>
+                <p className="fk-price">
+                  ₹{item.price.toFixed(2)}
+                </p>
+
+                <div className="fk-qty">
+                  <button onClick={() => decreaseQty(item.id)}>−</button>
+                  <span>{item.qty}</span>
+                  <button onClick={() => increaseQty(item.id)}>+</button>
+                </div>
               </div>
 
-              {/* QTY */}
-              <div className="cart-qty-box">
-                <button onClick={() => decreaseQty(item.id)}>−</button>
-                <span>{item.qty}</span>
-                <button onClick={() => increaseQty(item.id)}>+</button>
-              </div>
+              <div className="fk-right">
+                <h4>
+                  ₹{(item.qty * item.price).toFixed(2)}
+                </h4>
 
-              {/* TOTAL PRICE */}
-              <div className="cart-line-total">
-                ${(item.qty * item.price).toFixed(2)}
+                <button
+                  className="fk-remove"
+                  onClick={() => removeItem(item.id)}
+                >
+                  REMOVE
+                </button>
               </div>
-
-              {/* DELETE */}
-              <button className="cart-delete-btn" onClick={() => removeItem(item.id)}>
-                🗑
-              </button>
             </div>
           ))}
-
-          <hr />
-
-          {/* PROMO CODE */}
-          <div className="promo-section mt-3">
-            <label className="promo-label">Enter a promo code</label>
-            <div className="d-flex gap-3 mt-2">
-              <input type="text" placeholder="e.g., SAVE50" className="promo-input" />
-              <button className="apply-btn">Apply</button>
-            </div>
-          </div>
         </div>
 
-        {/* RIGHT SIDE – ORDER SUMMARY */}
-        <div className="col-md-4">
-          <div className="summary-card">
+        {/* RIGHT SECTION */}
+        <div className="fk-cart-right">
+          <div className="price-box">
+            <h3>PRICE DETAILS</h3>
 
-            <h3>Order summary</h3>
-
-            <div className="summary-row">
-              <span>Subtotal</span>
-              <span>${totalPrice.toFixed(2)}</span>
+            <div className="price-row">
+              <span>Price ({cart.length} items)</span>
+              <span>₹{totalPrice.toFixed(2)}</span>
             </div>
 
-            <div className="summary-row link">
-              <span>Estimate Delivery</span>
+            <div className="price-row total">
+              <strong>Total Amount</strong>
+              <strong>₹{totalPrice.toFixed(2)}</strong>
             </div>
 
-            <div className="summary-row total">
-              <strong>Total</strong>
-              <strong>${totalPrice.toFixed(2)}</strong>
-            </div>
-
-            {/* CHECKOUT BUTTON */}
             <button
-              className="checkout-btn"
+              className="fk-checkout"
               onClick={() => navigate("/invoice")}
             >
-              Checkout
+              PLACE ORDER
             </button>
-
-            <div className="secure-checkout">
-              🔒 Secure Checkout
-            </div>
           </div>
         </div>
 

@@ -1,108 +1,93 @@
-import React, { useState, useContext } from "react";
-import { useParams } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import "./Cards.scss";
-import { CartContext } from "../../context/CartContext";
 
 const Cards = () => {
-  const { id } = useParams();
-  const { addToCart } = useContext(CartContext);
+  const [products, setProducts] = useState([]);
+  const [quantity, setQuantity] = useState({});
 
-  const products = [
-    {
-      id: 1,
-      title: "Hand Cream",
-      price: 2.99,
-      image: "/images/product1.avif",
-    },
-    {
-      id: 2,
-      title: "Herbal Tea 16 ct.",
-      price: 3.99,
-      image: "/images/product2.avif",
-    },
-    {
-      id: 3,
-      title: "Stawberries-1lb",
-      price: 4.49,
-      image: "/images/product3.avif",
-    },
-    {
-      id: 4,
-      title: "Hass Avocados - 1lb",
-      price: 2.69,
-      image: "/images/product4.avif",
-    },
-    {
-      id: 5,
-      title: "Boneless Chicken Things - 1lb",
-      price: 4.04,
-      image: "/images/product5.avif",
-    },
-  ];
+  // Fetch Products From API
+  useEffect(() => {
+    fetch("http://localhost:5000/api/products")
+      .then((res) => res.json())
+      .then((data) => {
+        setProducts(data);
 
-  const startIndex = products.findIndex((p) => p.id == id);
-  const [index, setIndex] = useState(startIndex >= 0 ? startIndex : 0);
+        // Set default quantity = 1 for each product
+        const initialQty = {};
+        data.forEach((item) => {
+          initialQty[item._id] = 1;
+        });
+        setQuantity(initialQty);
+      })
+      .catch((err) => console.log(err));
+  }, []);
 
-  const nextSlide = () => setIndex((prev) => (prev + 1) % products.length);
-  const prevSlide = () =>
-    setIndex((prev) => (prev - 1 + products.length) % products.length);
+  // Increase Quantity
+  const increaseQty = (id) => {
+    setQuantity({
+      ...quantity,
+      [id]: quantity[id] + 1,
+    });
+  };
 
-  // -------------------------
-  // QUANTITY STATE
-  // -------------------------
-  const [qty, setQty] = useState(1);
+  // Decrease Quantity
+  const decreaseQty = (id) => {
+    if (quantity[id] > 1) {
+      setQuantity({
+        ...quantity,
+        [id]: quantity[id] - 1,
+      });
+    }
+  };
 
-  const increase = () => setQty(qty + 1);
-  const decrease = () => setQty(Math.max(1, qty - 1));
+  // Add To Cart
+  const addToCart = (product) => {
+    const cartItem = {
+      ...product,
+      quantity: quantity[product._id],
+    };
 
-  const currentProduct = products[index];
+    console.log("Added to Cart:", cartItem);
+
+    // OPTIONAL: Save in LocalStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push(cartItem);
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("Product added to cart!");
+  };
 
   return (
-    <div className="product-page">
-      <button className="nav-btn left" onClick={prevSlide}>
-        ❮
-      </button>
-      <button className="nav-btn right" onClick={nextSlide}>
-        ❯
-      </button>
+    <div className="cards-container">
+      {products.map((item) => (
+        <div className="card" key={item._id}>
+          <div className="best-deal">Best Deal</div>
 
-      <div className="slider-wrapper">
-        <div className="slide active">
-          <img
-            src={currentProduct.image}
-            className="product-img"
-            alt={currentProduct.title}
-          />
+          <img src={item.image} alt={item.name} />
 
-          <h2 className="title">{currentProduct.title}</h2>
-          <p className="price">${currentProduct.price}</p>
+          <h3>{item.name}</h3>
 
-          {/* QUANTITY BUTTONS */}
-          <div className="count-box">
-            <button onClick={decrease}>−</button>
-            <span>{qty}</span>
-            <button onClick={increase}>+</button>
+          {item.oldPrice > 0 && (
+            <p className="old-price">${item.oldPrice}</p>
+          )}
+
+          <p className="price">${item.price}</p>
+
+          {/* Quantity Controls */}
+          <div className="qty-control">
+            <button onClick={() => decreaseQty(item._id)}>-</button>
+            <span>{quantity[item._id]}</span>
+            <button onClick={() => increaseQty(item._id)}>+</button>
           </div>
 
-          {/* ADD TO CART */}
           <button
-            className="add-cart"
-            onClick={() =>
-              addToCart(
-                {
-                  id: currentProduct.id,
-                  title: currentProduct.title,
-                  image: currentProduct.image,
-                  price: currentProduct.price,
-                },
-                qty
-              )
-            }
+            className="add-btn"
+            onClick={() => addToCart(item)}
           >
-            Add To Cart
+            Add to Cart
           </button>
         </div>
-      </div>
+      ))}
     </div>
   );
 };

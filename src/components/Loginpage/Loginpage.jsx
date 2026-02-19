@@ -1,63 +1,53 @@
-import React, { useState } from "react";
-import "./LoginPage.scss";
+import React, { useContext, useEffect } from "react";
+import { CartContext } from "../../context/CartContext";
+import { jsPDF } from "jspdf";
 
-const LoginPage = ({ onClose }) => {
-  const [isLogin, setIsLogin] = useState(true);
+const InvoicePage = () => {
+  const { cart, totalPrice, clearCart } =
+    useContext(CartContext);
+
+  const invoiceNumber =
+    Math.floor(100000 + Math.random() * 900000);
+  const today = new Date().toLocaleDateString();
+
+  useEffect(() => {
+    if (cart.length === 0) return;
+
+    const doc = new jsPDF();
+
+    doc.text("Invoice", 90, 20);
+    doc.text(`Invoice No: ${invoiceNumber}`, 20, 40);
+    doc.text(`Date: ${today}`, 20, 48);
+
+    let y = 60;
+
+    cart.forEach((item) => {
+      doc.text(item.title, 20, y);
+      doc.text(`Qty: ${item.qty}`, 100, y);
+      doc.text(
+        `$${(item.qty * item.price).toFixed(2)}`,
+        150,
+        y
+      );
+      y += 10;
+    });
+
+    doc.text(
+      `Total: $${totalPrice.toFixed(2)}`,
+      120,
+      y + 10
+    );
+
+    doc.save(`Invoice-${invoiceNumber}.pdf`);
+
+    clearCart();
+  }, []);
 
   return (
-    <div className="login-overlay">
-      <div className="login-container">
-
-        {/* Close Button */}
-        <button className="close-btn" onClick={onClose}>
-          ✖
-        </button>
-
-        {/* Title */}
-        <h2>{isLogin ? "Login" : "Create Account"}</h2>
-
-        {/* FORM */}
-        <form>
-          {!isLogin && (
-            <input
-              type="text"
-              placeholder="Full Name"
-              className="input-box"
-              required
-            />
-          )}
-
-          <input
-            type="email"
-            placeholder="Email Address"
-            className="input-box"
-            required
-          />
-
-          <input
-            type="password"
-            placeholder="Password"
-            className="input-box"
-            required
-          />
-
-          {/* Submit Button */}
-          <button type="submit" className="submit-btn">
-            {isLogin ? "Login" : "Register"}
-          </button>
-        </form>
-
-        {/* Toggle Login/Register */}
-        <p className="switch-text">
-          {isLogin ? "Don't have an account?" : "Already have an account?"}
-          <span onClick={() => setIsLogin(!isLogin)}>
-            {isLogin ? " Create one" : " Login"}
-          </span>
-        </p>
-
-      </div>
+    <div style={{ padding: 50 }}>
+      <h1>Invoice Downloaded Successfully ✅</h1>
     </div>
   );
 };
 
-export default LoginPage;
+export default InvoicePage;

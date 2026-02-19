@@ -1,62 +1,38 @@
-import React, { useState } from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
-  useLocation
+  Navigate,
 } from "react-router-dom";
+
+import { CartProvider } from "./context/CartContext";
 
 import Header from "./components/Header/Header";
 import Home from "./components/Home/Home";
-import LoginPage from "./components/Loginpage/LoginPage";
 import Footer from "./components/Footer/Footer";
-import Cards from "./components/Cards/Cards";
 import CartDrawer from "./components/CartDrawer/CartDrawer";
 import CartPage from "./components/CartPage/CartPage";
 import InvoicePage from "./components/InvoicePage/InvoicePage";
 
-const AppContent = () => {
-  const [showLogin, setShowLogin] = useState(false);
-  const location = useLocation();
-
-  // Hide header & footer on these pages:
-  const hideLayout =
-    location.pathname.startsWith("/product/") ||
-    location.pathname.startsWith("/invoice");
-
+function App() {
   return (
-    <>
-      {/* Header (Hidden on product & invoice pages) */}
-      {!hideLayout && <Header onLoginClick={() => setShowLogin(true)} />}
+    <CartProvider>
+      <BrowserRouter>
 
-      {/* ROUTES */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/product/:id" element={<Cards />} />
-        <Route path="/cart" element={<CartPage />} />
-        <Route path="/invoice" element={<InvoicePage />} />
-      </Routes>
+        <Header />
 
-      {/* Login Popup */}
-      {showLogin && !hideLayout && (
-        <LoginPage onClose={() => setShowLogin(false)} />
-      )}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/invoice" element={<InvoicePage />} />
+        </Routes>
 
-      {/* Footer (Hidden on product & invoice pages) */}
-      {!hideLayout && <Footer onLoginClick={() => setShowLogin(true)} />}
+        <Footer />
+        <CartDrawer />
 
-      {/* Cart Drawer – Always visible */}
-      <CartDrawer />
-    </>
+      </BrowserRouter>
+    </CartProvider>
   );
-};
-
-const App = () => {
-  return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
-  );
-};
+}
 
 export default App;
